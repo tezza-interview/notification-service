@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/notification_db
+    username: ${POSTGRES_USER:lending}
+    password: ${POSTGRES_PASSWORD:lending}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:lending}
+    password: ${RABBITMQ_PASSWORD:lending}
+
+server:
+  port: ${SERVER_PORT:8084}
+
+lending:
+  security:
+    enabled: true
+    jwt:
+      issuer: ${JWT_ISSUER:tezza-auth}
+      secret: ${JWT_SECRET:tezza-dev-jwt-secret-change-me-32chars}
+      access-token-minutes: ${JWT_ACCESS_MINUTES:120}
+  events:
+    exchange: lending.events
+    queue: notification-service.events
+
+notification:
+  retry:
+    max-attempts: 3
+    cron: "0 */15 * * * *"
